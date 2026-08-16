@@ -1,0 +1,11 @@
+{
+  "name": "gmail-html-renderer",
+  "version": "1.1.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check html-decoder.js && node --check background.js && node --check context-capture.js && node --check preview-policy.js && node --check viewer.js && node -e \"const fs=require('fs'); for (const file of ['manifest.json', 'manifest.chrome.json']) JSON.parse(fs.readFileSync(file, 'utf8'))\"",
+    "test": "node --test",
+    "package": "node scripts/package.mjs"
+  }
+}

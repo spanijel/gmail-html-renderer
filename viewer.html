@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safe HTML preview</title>
+    <link rel="stylesheet" href="viewer.css">
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="identity">
+        <strong id="title">HTML attachment</strong>
+        <span id="source" class="source"></span>
+      </div>
+      <div class="controls">
+        <label class="remote-toggle">
+          <input id="allow-remote" type="checkbox">
+          Allow remote images and styles
+        </label>
+        <button id="download" type="button">Download original</button>
+      </div>
+    </header>
+    <div class="notice" id="notice">
+      Safe preview - scripts, forms, embedded frames, plug-ins, and navigation are blocked.
+    </div>
+    <main>
+      <div id="error" class="error" hidden></div>
+      <iframe id="preview" title="Rendered HTML attachment" sandbox=""></iframe>
+    </main>
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>

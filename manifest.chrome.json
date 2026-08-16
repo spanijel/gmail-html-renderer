@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail HTML Attachment Renderer",
+  "version": "1.1.9",
+  "description": "Renders an HTML attachment from Gmail in a sandboxed preview tab.",
+  "minimum_chrome_version": "123",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://*.googleusercontent.com/*"
+      ],
+      "js": [
+        "html-decoder.js",
+        "context-capture.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ]
+}
